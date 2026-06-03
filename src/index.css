@@ -1,0 +1,45 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { box-sizing: border-box; }
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    background-color: #f4f7fb;
+    color: #1a2332;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: #f0f4f8; }
+  ::-webkit-scrollbar-thumb { background: #c5d6ea; border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: #9fbbd9; }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-primary-800 hover:bg-primary-700 text-white px-4 py-2.5 rounded-xl font-medium text-sm transition-all duration-200 active:scale-95 shadow-sm hover:shadow-md;
+  }
+  .btn-accent {
+    @apply bg-accent-500 hover:bg-accent-400 text-white px-4 py-2.5 rounded-xl font-medium text-sm transition-all duration-200 active:scale-95 shadow-sm hover:shadow-md;
+  }
+  .btn-ghost {
+    @apply bg-transparent hover:bg-primary-50 text-primary-800 px-4 py-2.5 rounded-xl font-medium text-sm transition-all duration-200 border border-primary-200 hover:border-primary-300;
+  }
+  .btn-danger {
+    @apply bg-red-500 hover:bg-red-400 text-white px-4 py-2.5 rounded-xl font-medium text-sm transition-all duration-200 active:scale-95;
+  }
+  .card {
+    @apply bg-white rounded-2xl shadow-card border border-primary-100/60 p-6;
+  }
+  .card-hover {
+    @apply card hover:shadow-card-hover transition-all duration-300 cursor-pointer;
+  }
+  .input-field {
+    @apply w-full px-4 py-2.5 rounded-xl border border-primary-200 focus:border-accent-500 focus:ring-2 focus:ring-accent-500/20 outline-none transition-all duration-200 bg-white text-sm;
+  }
+  .badge-pending  { @apply inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-700; }
+  .badge-approved { @apply inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-700; }
+  .badge-rejected { @apply inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-red-100 text-red-600; }
+}
